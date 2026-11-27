@@ -47,9 +47,9 @@ export const shopProducts: readonly ShopProduct[] = [
   {
     id: '34402616',
     name: 'Bike Bus Crewneck Youth',
-    description: 'A cozy layer for chilly school mornings, featuring our bicycle-inspired Bike Bus Chico wordmark.',
-    image: { src: '/shop/bike-bus-chico-kids-crewneck-34402616.jpg', alt: 'White kids crewneck sweatshirt with the blue and orange bicycle-shaped Bike Bus Chico wordmark.', width: 2048, height: 2048 },
-    price: { amount: 24.99, currency: 'USD' },
+    description: 'A cozy layer for chilly school mornings, featuring our bicycle-inspired Bike Bus Chico wordmark. Available in Sport Grey, Royal and Navy.',
+    image: { src: '/shop/bike-bus-crewneck-youth-sport-grey-34402616.jpg', alt: 'Sport Grey youth crewneck sweatshirt with the blue and orange bicycle-shaped Bike Bus Chico wordmark.', width: 2048, height: 2048 },
+    price: { amount: 21.99, currency: 'USD' },
     priceVerified: true,
     status: 'available',
     category: 'Youth sweatshirt',

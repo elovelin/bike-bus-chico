@@ -170,7 +170,7 @@ product order and independently verified current public retail prices:
 |---|---|---|---|---|---|
 | 1 | One Mile Bidwell Park Youth Tee | 34402078 | Youth T-shirt | USD 9.99 | https://bike-bus-chico.printify.me/product/34402078 |
 | 2 | Bike Bus Chico Trucker Hat | 34402305 | Hat | USD 24.99 | https://bike-bus-chico.printify.me/product/34402305 |
-| 3 | Bike Bus Crewneck Youth | 34402616 | Youth sweatshirt | USD 24.99 | https://bike-bus-chico.printify.me/product/34402616 |
+| 3 | Bike Bus Crewneck Youth | 34402616 | Youth sweatshirt | USD 21.99 | https://bike-bus-chico.printify.me/product/34402616 |
 | 4 | Bike Bus Chico Retro Ride Tee | 34413817 | T-shirt | From USD 16.99 | https://bike-bus-chico.printify.me/product/34413817 |
 | 5 | Chico Rides Youth Tee - CCDS | 34621182 | Youth T-shirt | USD 9.99 | https://bike-bus-chico.printify.me/product/34621182 |
 | 6 | Chico Rides Youth Tee - Parkview | 34621292 | Youth T-shirt | USD 9.99 | https://bike-bus-chico.printify.me/product/34621292 |
@@ -215,13 +215,23 @@ cannot be verified, and withhold prices until their current public values
 are verified.
 The sweatshirt's public title still contains "Bicycle Kid's"; the site's display
 name follows the owner's latest exact wording above.
-The site displays USD prices as **$9.99 / $24.99 / $24.99 / From $16.99** for US customers,
+The site displays USD prices as **$9.99 / $24.99 / $21.99 / From $16.99 / $9.99 / $9.99** for US customers,
 while retaining ISO currency metadata. Other currencies retain their appropriate
 currency symbols (for example, `CA$` for Canadian dollars).
 Categories stay in the configuration but are not repeated on the cards.
 Product copy and the compact "Made for the ride. Priced for our families."
 mission section follow the owner's approved wording, without donation or
 proceeds claims.
+
+The updated youth crewneck was freshly checked on **2026-11-26 (Pacific)**.
+Its current colors are **Sport Grey, Royal and Navy**; White is no longer offered.
+All fifteen XS-XL/color combinations are purchasable at USD 21.99, down from the
+previous USD 24.99. A Sport Grey XS item reached hosted checkout with the matching
+price and thumbnail, without submitting customer details, payment or an order.
+The staged website uses the current primary Sport Grey mockup, copied unchanged
+as `bike-bus-crewneck-youth-sport-grey-34402616.jpg` (2048x2048), with matching
+alt text and current color copy. The former white mockup is not rendered.
+This correction awaits publication approval; image cycling is not implemented.
 
 The four product mockups from these exact public pages are copied unchanged
 under `public/shop/`: `one-mile-bidwell-park-tee-34402078.jpg` (2048x2048),

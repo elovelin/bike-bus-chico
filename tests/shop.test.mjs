@@ -37,7 +37,7 @@ test('catalog matches the six products, current verified prices and independentl
   assert.deepEqual(shopProducts.map((product) => product.description), [
     "Celebrate Chico's One Mile Recreation Area with this colorful youth tee featuring a Bike Bus ride through Bidwell Park.",
     'Show your Bike Bus Chico pride on the school ride and beyond with our classic trucker hat.',
-    'A cozy layer for chilly school mornings, featuring our bicycle-inspired Bike Bus Chico wordmark.',
+    'A cozy layer for chilly school mornings, featuring our bicycle-inspired Bike Bus Chico wordmark. Available in Sport Grey, Royal and Navy.',
     'Celebrate riding together with retro racing stripes and our signature cyclist graphic.',
     'Celebrate Chico Country Day School with school-inspired lettering, a colorful bicycle wheel and the Bike Bus Chico logo.',
     'Celebrate Parkview Elementary with school-inspired lettering, a colorful bicycle wheel and the Bike Bus Chico logo.',
@@ -46,7 +46,7 @@ test('catalog matches the six products, current verified prices and independentl
   assert.deepEqual(shopProducts.map((product) => product.category), ['Youth T-shirt', 'Hat', 'Youth sweatshirt', 'T-shirt', 'Youth T-shirt', 'Youth T-shirt']);
   assert.deepEqual(shopProducts.map((product) => product.displayOrder), [1, 2, 3, 4, 5, 6]);
   assert.deepEqual(shopProducts.map((product) => product.price), [
-    { amount: 9.99, currency: 'USD' }, { amount: 24.99, currency: 'USD' }, { amount: 24.99, currency: 'USD' },
+    { amount: 9.99, currency: 'USD' }, { amount: 24.99, currency: 'USD' }, { amount: 21.99, currency: 'USD' },
     { amount: 16.99, maxAmount: 19.99, currency: 'USD' },
     { amount: 9.99, currency: 'USD' }, { amount: 9.99, currency: 'USD' },
   ]);
@@ -59,6 +59,8 @@ test('catalog matches the six products, current verified prices and independentl
     'https://bike-bus-chico.printify.me/product/34621292',
   ]);
   assert.deepEqual(orderShopProducts([...shopProducts].reverse()), shopProducts);
+  assert.equal(shopProducts[2].image.src, '/shop/bike-bus-crewneck-youth-sport-grey-34402616.jpg');
+  assert.match(shopProducts[2].image.alt, /^Sport Grey youth crewneck/);
   for (const product of shopProducts) {
     assert.equal(product.status, 'available');
     assert.ok(product.image);

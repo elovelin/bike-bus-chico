@@ -49,7 +49,7 @@ def run(url, artifacts, production=False):
                 expect(page.locator(".shop-description")).to_have_text([
                     "Celebrate Chico's One Mile Recreation Area with this colorful youth tee featuring a Bike Bus ride through Bidwell Park.",
                     "Show your Bike Bus Chico pride on the school ride and beyond with our classic trucker hat.",
-                    "A cozy layer for chilly school mornings, featuring our bicycle-inspired Bike Bus Chico wordmark.",
+                    "A cozy layer for chilly school mornings, featuring our bicycle-inspired Bike Bus Chico wordmark. Available in Sport Grey, Royal and Navy.",
                     "Celebrate riding together with retro racing stripes and our signature cyclist graphic.",
                     "Celebrate Chico Country Day School with school-inspired lettering, a colorful bicycle wheel and the Bike Bus Chico logo.",
                     "Celebrate Parkview Elementary with school-inspired lettering, a colorful bicycle wheel and the Bike Bus Chico logo.",
@@ -59,7 +59,9 @@ def run(url, artifacts, production=False):
                 expect(page.locator(".shop-card .status")).to_have_text(["Available"] * 6)
                 expect(page.locator(".shop-card form, .shop-card select")).to_have_count(0)
                 expect(page.locator(".shop-buy")).to_have_count(6)
-                expect(page.locator(".shop-price")).to_have_text(["$9.99", "$24.99", "$24.99", "From $16.99", "$9.99", "$9.99"])
+                expect(page.locator(".shop-price")).to_have_text(["$9.99", "$24.99", "$21.99", "From $16.99", "$9.99", "$9.99"])
+                expect(page.locator(".shop-card img").nth(2)).to_have_attribute("src", "/shop/bike-bus-crewneck-youth-sport-grey-34402616.jpg")
+                expect(page.locator(".shop-card img").nth(2)).to_have_attribute("alt", re.compile("^Sport Grey youth crewneck"))
                 expect(page.locator(".shop-shipping")).to_have_text(["Shipping calculated at checkout"] * 6)
                 expect(page.locator(".shop-action")).to_have_text(["Choose options & buy ↗"] * 6)
                 expect(page.locator(".shop-card img")).to_have_count(6)
