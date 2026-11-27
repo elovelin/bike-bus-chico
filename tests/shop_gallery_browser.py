@@ -17,6 +17,8 @@ def run(url):
         expect(page.get_by_role("button", name="Pause", exact=True)).to_have_count(0)
         expect(page.locator("shop-gallery")).to_have_count(4)
         expect(gallery.locator(".gallery-controls")).to_be_visible()
+        expect(gallery.locator('[id^="gallery-hint-"]')).to_have_class("sr-only")
+        assert gallery.locator('[id^="gallery-hint-"]').bounding_box()["width"] == 1
         gallery.scroll_into_view_if_needed()
         page.mouse.move(0, 0)
         page.wait_for_timeout(200)

@@ -15,7 +15,7 @@ const hintId = `gallery-hint-${product.id}`;
     <div class="gallery-colors" role="group" aria-label={`Preview a color for ${product.name}`} aria-describedby={hintId}>
       {gallery.map(({ color }, index) => <button type="button" data-index={index} aria-describedby={hintId} aria-pressed={index === 0 ? 'true' : 'false'}>{color}</button>)}
     </div>
-    <p class="gallery-hint" id={hintId}><span data-mode>Cycling colors.</span> Select to hold; reselect to cycle. Choose options on Printify.</p>
+    <p class="sr-only" id={hintId}><span data-mode>Cycling colors.</span> Select to hold; reselect to cycle. Choose options on Printify.</p>
     <p class="gallery-error" role="status" hidden></p>
   </div>
 </shop-gallery>
@@ -36,6 +36,6 @@ const hintId = `gallery-hint-${product.id}`;
   button{font:inherit;font-size:11px;color:var(--navy);background:var(--cream);border:1px solid var(--sidewalk);border-radius:6px;min-height:32px;min-width:32px;padding:4px 8px;cursor:pointer}
   button:hover,button[aria-pressed="true"]{background:var(--navy);color:white;border-color:var(--navy)}
   button:focus-visible,.gallery-image:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
-  .gallery-hint,.gallery-error{font-size:11px;margin:8px 0 0}
+  .gallery-error{font-size:11px;margin:8px 0 0}
   @media(min-width:761px){.gallery-controls{padding-inline:30px}}
 </style>

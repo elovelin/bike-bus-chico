@@ -250,7 +250,8 @@ without entering customer details, payment or placing an order.
 The small shop-only gallery script cycles every 6.5 seconds while its image is
 onscreen. Compact named color chips are the only buttons: selecting a color holds
 it persistently; selecting that displayed color again explicitly resumes cycling.
-The short interaction hint identifies whether colors are cycling or held.
+Screen-reader-only instructions identify whether colors are cycling or held;
+no interaction hint is displayed below the chips.
 These are image previews only; the buyer still chooses actual options on Printify. Hover, keyboard focus
 within the card, offscreen images and background tabs suspend cycling. Manual
 selection holds the color until explicitly resumed. Reduced-motion starts held,
