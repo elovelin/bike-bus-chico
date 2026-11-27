@@ -1,0 +1,108 @@
+"""Focused color-preview behavior against the real built shop."""
+import argparse
+from playwright.sync_api import expect, sync_playwright
+
+
+def run(url):
+    with sync_playwright() as p:
+        browser = p.chromium.launch(channel="msedge", headless=True)
+        context = browser.new_context(viewport={"width": 1440, "height": 1100}, reduced_motion="no-preference")
+        page = context.new_page()
+        page.clock.install()
+        requests = []
+        page.on("request", lambda request: requests.append(request.url))
+        page.goto(url + "/shop/")
+        gallery = page.locator("shop-gallery").first
+        expect(gallery.locator(".gallery-controls")).to_be_visible()
+        gallery.scroll_into_view_if_needed()
+        page.mouse.move(0, 0)
+        page.wait_for_timeout(200)
+        assert not any("youth-tee-royal" in request for request in requests), "Alternate images must not load eagerly"
+        initial = gallery.locator("img").get_attribute("src")
+        bounds = gallery.locator(".gallery-image").bounding_box()
+        page.clock.run_for(6700)
+        expect(gallery.locator("[data-color]")).to_have_text("Royal")
+        gallery.locator("[data-previous]").click()
+        expect(gallery.locator("[data-color]")).to_have_text("White")
+        gallery.locator("[data-next]").click()
+        expect(gallery.locator("[data-color]")).to_have_text("Royal")
+        expect(gallery.locator("img")).to_have_js_property("complete", True)
+        assert "Royal" in gallery.locator("img").get_attribute("alt")
+        assert gallery.locator(".gallery-image").bounding_box() == bounds
+        assert page.url.endswith("/shop/")
+        gallery.hover()
+        page.clock.run_for(14000)
+        expect(gallery.locator("[data-color]")).to_have_text("Royal")
+        page.mouse.move(0, 0)
+        gallery.locator("[data-next]").focus()
+        page.clock.run_for(14000)
+        expect(gallery.locator("[data-color]")).to_have_text("Royal")
+        page.keyboard.press("Enter")
+        expect(gallery.locator("[data-color]")).to_have_text("White")
+        expect(gallery.locator("[data-pause]")).to_have_text("Resume")
+        assert gallery.locator("img").get_attribute("src") == initial
+        gallery.get_by_role("button", name="Royal", exact=True).click()
+        expect(gallery.get_by_role("button", name="Royal", exact=True)).to_have_attribute("aria-pressed", "true")
+        expect(gallery.locator("[data-color]")).to_have_text("Royal")
+        gallery.locator("[data-pause]").click()
+        expect(gallery.locator("[data-pause]")).to_have_text("Pause")
+        page.locator("h1").click()
+        page.mouse.move(0, 0)
+        page.clock.run_for(6700)
+        expect(gallery.locator("[data-color]")).to_have_text("White")
+        gallery.locator("[data-pause]").click()
+        page.locator("h1").click()
+        page.mouse.move(0, 0)
+        page.clock.run_for(14000)
+        expect(gallery.locator("[data-color]")).to_have_text("White")
+        gallery.locator("[data-pause]").click()
+        page.locator("h1").click()
+        page.mouse.move(0, 0)
+        page.evaluate("Object.defineProperty(document, 'hidden', { configurable: true, get: () => true }); document.dispatchEvent(new Event('visibilitychange'))")
+        page.clock.run_for(14000)
+        expect(gallery.locator("[data-color]")).to_have_text("White")
+        page.evaluate("delete document.hidden; document.dispatchEvent(new Event('visibilitychange'))")
+        page.locator(".site-footer").scroll_into_view_if_needed()
+        page.wait_for_timeout(200)
+        page.clock.run_for(14000)
+        expect(gallery.locator("[data-color]")).to_have_text("White")
+        context.close()
+
+        context = browser.new_context(viewport={"width": 390, "height": 844}, reduced_motion="reduce")
+        page = context.new_page()
+        page.clock.install()
+        page.goto(url + "/shop/")
+        for gallery in page.locator("shop-gallery").all():
+            gallery.scroll_into_view_if_needed()
+            expect(gallery.locator("[data-pause]")).to_have_text("Resume")
+            color = gallery.locator("[data-color]").inner_text()
+            page.clock.run_for(14000)
+            expect(gallery.locator("[data-color]")).to_have_text(color)
+            gallery.locator("[data-next]").click()
+            expect(gallery.locator("[data-color]")).not_to_have_text(color)
+            expect(gallery.locator("img")).to_have_js_property("complete", True)
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        expect(page.locator(".shop-card").nth(1).locator("shop-gallery, button")).to_have_count(0)
+        context.close()
+
+        context = browser.new_context(viewport={"width": 1440, "height": 1100}, reduced_motion="reduce")
+        page = context.new_page()
+        page.route("**/*youth-tee-royal-34402078.jpg", lambda route: route.fulfill(status=404, body="Missing test image"))
+        page.goto(url + "/shop/")
+        gallery = page.locator("shop-gallery").first
+        initial = gallery.locator("img").get_attribute("src")
+        gallery.locator("[data-next]").click()
+        expect(gallery.locator(".gallery-error")).to_be_visible()
+        expect(gallery.locator(".gallery-error")).to_contain_text("Could not load the Royal preview")
+        assert gallery.locator("img").get_attribute("src") == initial
+        expect(gallery.locator("[data-color]")).to_have_text("White")
+        expect(gallery.locator("[data-pause]")).to_have_text("Resume")
+        context.close()
+        browser.close()
+    print("PASS: lazy progressive loading, autoplay, hover/focus/background/offscreen pause, explicit pause/resume, manual color/next, reduced-motion, no navigation, no image shifts and explicit load errors.")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--url", required=True)
+    run(parser.parse_args().url.rstrip("/"))

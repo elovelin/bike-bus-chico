@@ -75,11 +75,18 @@ def run(url, artifacts, production=False):
                     expect(image).to_have_js_property("naturalWidth", dimension)
                     expect(image).to_have_js_property("naturalHeight", dimension)
                 links = page.locator(".shop-card a")
-                expect(links).to_have_count(6)
-                for link, product_id in zip(links.all(), ["34402078", "34402305", "34402616", "34413817", "34621182", "34621292"]):
-                    expect(link).to_have_attribute("href", f"https://bike-bus-chico.printify.me/product/{product_id}")
-                    assert link.get_attribute("target") is None
-                    expect(link.locator("a, button, input, select, [tabindex]")).to_have_count(0)
+                expect(links).to_have_count(12)
+                for card, product_id in zip(page.locator(".shop-card").all(), ["34402078", "34402305", "34402616", "34413817", "34621182", "34621292"]):
+                    for link in card.locator("a").all():
+                        expect(link).to_have_attribute("href", f"https://bike-bus-chico.printify.me/product/{product_id}")
+                        assert link.get_attribute("target") is None
+                        expect(link.locator("a, button, input, select, [tabindex]")).to_have_count(0)
+                expect(page.locator("shop-gallery")).to_have_count(3)
+                for control in page.locator(".gallery-controls").all():
+                    if javascript:
+                        expect(control).to_be_visible()
+                    else:
+                        expect(control).to_be_hidden()
                 expect(page.locator("#shop-community-heading")).to_have_text("Made for the ride. Priced for our families.")
                 expect(page.locator(".shop-community > p:not(.eyebrow)")).to_have_text(
                     "We believe more kids should experience the joy of biking to school. Our gear helps celebrate the families, friendships, and community that make Bike Bus Chico possible."
@@ -136,7 +143,8 @@ def run(url, artifacts, production=False):
                 expect(page.locator("#main")).to_be_focused()
                 links.first.focus()
                 assert links.first.evaluate("e => getComputedStyle(e).outlineStyle !== 'none'")
-                for link in links.all()[1:]:
+                stops = page.locator(".shop-card a:visible, .shop-card button:visible")
+                for link in stops.all()[1:]:
                     page.keyboard.press("Tab")
                     expect(link).to_be_focused()
                 page.keyboard.press("Tab")

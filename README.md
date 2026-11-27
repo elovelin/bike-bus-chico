@@ -231,7 +231,34 @@ price and thumbnail, without submitting customer details, payment or an order.
 The staged website uses the current primary Sport Grey mockup, copied unchanged
 as `bike-bus-crewneck-youth-sport-grey-34402616.jpg` (2048x2048), with matching
 alt text and current color copy. The former white mockup is not rendered.
-This correction awaits publication approval; image cycling is not implemented.
+This correction and the color galleries await publication approval.
+
+#### Color image previews
+
+Optional `gallery` entries in `src/data/shop.ts` contain unique verified color
+names and genuine image metadata. The first entry must match the existing featured
+image. Currently One Mile has White/Royal, the crewneck has Sport Grey/Royal/Navy,
+and Retro has True Navy/Ivory, retaining True Navy as its initial image.
+School tees remain single-image cards. The hat has Navy and Navy / White options,
+but Printify returns the identical primary uploaded photo for both selections;
+without distinct verified color-front mockups, it remains a static card.
+
+The small shop-only gallery script cycles every 6.5 seconds while its image is
+onscreen. Pause/Resume, Previous/Next and named color buttons are image previews
+only; the buyer still chooses actual options on Printify. Hover, keyboard focus
+within the card, offscreen images and background tabs suspend cycling. Manual
+selection pauses until explicitly resumed. Reduced-motion starts paused.
+Automatic changes have no live announcements or visual animations.
+Alternate originals load only when needed, decode before replacing the current
+image and retain a reserved frame. Load failures keep the previous image and
+show an explicit retry message. Without JavaScript, the initial photo and product
+links work, and gallery controls stay hidden. Image/title/purchase links are
+separate from gallery buttons, never nested.
+
+Run `python tests\shop_gallery_browser.py --url http://127.0.0.1:4321` against
+the built preview for focused playback/loading/error checks, alongside the
+existing shop browser and build tests. No commerce integration or dependency
+was added.
 
 The four product mockups from these exact public pages are copied unchanged
 under `public/shop/`: `one-mile-bidwell-park-tee-34402078.jpg` (2048x2048),

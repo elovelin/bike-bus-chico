@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ShopGallery from '../../components/ShopGallery.astro';
 import { site } from '../../data/site';
 import { canPurchaseProduct, canViewProductDetails, formatShopPrice, orderShopProducts, shopProducts, validateShopProducts, type ShopProduct } from '../../data/shop';
 
@@ -33,11 +34,14 @@ const allComingSoon = products.every((product) => product.status === 'coming_soo
       {products.map((product) => {
         const purchasable = canPurchaseProduct(product);
         const linked = canViewProductDetails(product);
-        const CardContent = linked ? 'a' : 'div';
+        const gallery = linked && product.gallery && product.gallery.length > 1;
+        const CardContent = linked && !gallery ? 'a' : 'div';
+        const Title = gallery ? 'a' : 'span';
+        const Action = gallery ? 'a' : 'span';
         return (
         <article class="panel shop-card">
-          <CardContent class="shop-card-body" href={linked ? product.productUrl : undefined} rel={linked ? 'external' : undefined} aria-label={linked ? `${purchasable ? 'Choose options & buy' : 'View details for'} ${product.name} on Printify` : undefined}>
-          {product.image ? (
+          <CardContent class="shop-card-body" href={linked && !gallery ? product.productUrl : undefined} rel={linked && !gallery ? 'external' : undefined} aria-label={linked && !gallery ? `${purchasable ? 'Choose options & buy' : 'View details for'} ${product.name} on Printify` : undefined}>
+          {gallery ? <ShopGallery product={product} /> : product.image ? (
             <div class="shop-image"><img src={product.image.src} width={product.image.width} height={product.image.height} alt={product.image.alt} loading="lazy" referrerpolicy="no-referrer" /></div>
           ) : (
             <div class="shop-placeholder">
@@ -47,7 +51,7 @@ const allComingSoon = products.every((product) => product.status === 'coming_soo
           )}
           <div class="shop-card-content">
             <span class="status">{{ coming_soon: 'Coming soon', available: 'Available', 'sold-out': 'Sold out' }[product.status]}</span>
-            <h3>{product.name}</h3>
+            <h3><Title href={gallery ? product.productUrl : undefined} rel={gallery ? 'external' : undefined}>{product.name}</Title></h3>
             <p class="shop-description">{product.description}</p>
             <div class="shop-card-footer">
             {product.priceVerified && product.price && <div class="shop-pricing">
@@ -55,7 +59,7 @@ const allComingSoon = products.every((product) => product.status === 'coming_soo
               <p class="shop-shipping">Shipping calculated at checkout</p>
             </div>}
             {linked && (
-              <span class:list={['button', 'shop-action', { 'shop-buy': purchasable }]}>{purchasable ? 'Choose options & buy' : 'View details'} <span aria-hidden="true">&#8599;</span></span>
+              <Action href={gallery ? product.productUrl : undefined} rel={gallery ? 'external' : undefined} aria-label={gallery ? `${purchasable ? 'Choose options & buy' : 'View details for'} ${product.name} on Printify` : undefined} class:list={['button', 'shop-action', { 'shop-buy': purchasable }]}>{purchasable ? 'Choose options & buy' : 'View details'}{' '}<span aria-hidden="true">&#8599;</span></Action>
             )}
             </div>
           </div>
@@ -82,7 +86,7 @@ const allComingSoon = products.every((product) => product.status === 'coming_soo
   .shop-notice{max-width:690px;margin-top:16px;margin-bottom:0;padding:12px 16px}
   .shop-grid{display:grid;grid-template-columns:1fr;gap:24px}
   .shop-card{padding:0;overflow:hidden;transition:border-color .15s,box-shadow .15s}
-  .shop-card:has(a.shop-card-body:hover){border-color:var(--blue);box-shadow:0 5px 16px #12306e12}
+  .shop-card:has(a:hover){border-color:var(--blue);box-shadow:0 5px 16px #12306e12}
   .shop-card-body{display:flex;flex-direction:column;height:100%}
   a.shop-card-body:focus-visible{outline:3px solid var(--blue);outline-offset:-3px;border-radius:13px}
   .shop-placeholder,.shop-image{aspect-ratio:4/3;background:var(--sidewalk);display:flex;align-items:center;justify-content:center}
@@ -93,6 +97,8 @@ const allComingSoon = products.every((product) => product.status === 'coming_soo
   .shop-card-content{padding:24px;display:flex;flex-direction:column;flex:1}
   .shop-card .status{align-self:flex-start}
   .shop-card h3{color:var(--blue);margin:16px 0 12px;font-size:clamp(28px,2.6vw,34px);overflow-wrap:normal}
+  .shop-card h3 a:focus-visible,.shop-action:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  .shop-card h3 a{color:inherit}
   .shop-card p{font-size:14px}
   .shop-description{margin:0}
   .shop-card-footer{margin-top:auto;padding-top:20px}
@@ -101,7 +107,7 @@ const allComingSoon = products.every((product) => product.status === 'coming_soo
   .shop-card .shop-shipping{font-size:12px;margin-bottom:0}
   .shop-card .button{width:100%}
   .shop-card .shop-action{margin-top:16px;padding-inline:12px;gap:10px;transform:none}
-  a.shop-card-body:hover .shop-action,a.shop-card-body:focus-visible .shop-action{background:var(--navy);border-color:var(--navy)}
+  .shop-card:hover .shop-action,.shop-action:focus-visible,a.shop-card-body:focus-visible .shop-action{background:var(--navy);border-color:var(--navy)}
   .shop-checkout-note{font-size:12px;margin:18px 0 0}
   .shop-community{max-width:850px}
   .shop-mission{padding:40px 0}

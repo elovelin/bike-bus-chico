@@ -61,6 +61,9 @@ test('catalog matches the six products, current verified prices and independentl
   assert.deepEqual(orderShopProducts([...shopProducts].reverse()), shopProducts);
   assert.equal(shopProducts[2].image.src, '/shop/bike-bus-crewneck-youth-sport-grey-34402616.jpg');
   assert.match(shopProducts[2].image.alt, /^Sport Grey youth crewneck/);
+  assert.deepEqual(shopProducts.filter((product) => product.gallery).map((product) => product.gallery.map(({ color }) => color)), [
+    ['White', 'Royal'], ['Sport Grey', 'Royal', 'Navy'], ['True Navy', 'Ivory'],
+  ]);
   for (const product of shopProducts) {
     assert.equal(product.status, 'available');
     assert.ok(product.image);
@@ -71,6 +74,7 @@ test('catalog matches the six products, current verified prices and independentl
     assert.equal(canViewProductDetails(product), true);
     assert.equal(canPurchaseProduct(product), true);
     assert.ok(!('plannedColors' in product));
+    for (const entry of product.gallery ?? []) assert.ok(existsSync(join('public', entry.image.src.slice(1))));
   }
 });
 
@@ -138,6 +142,9 @@ test('malformed/unsafe URLs, missing fields and invalid availability fail explic
     { price: { amount: 25, maxAmount: 24, currency: 'USD' } },
     { price: { amount: 25, maxAmount: NaN, currency: 'USD' } },
     { price: { amount: 25, maxAmount: '30', currency: 'USD' } },
+    { gallery: [] },
+    { gallery: [{ color: 'White', image: available.image }, { color: 'White', image: available.image }] },
+    { gallery: [{ color: 'White', image: { ...available.image, src: '/wrong-featured.png' } }, { color: 'Blue', image: available.image }] },
   ]) assert.throws(() => validateShopProducts([{ ...available, ...overrides }]), ShopConfigurationError);
   assert.throws(() => validateShopProducts([]), ShopConfigurationError);
   assert.throws(() => validateShopProducts([available, { ...unavailable, id: available.id }]), /id.*unique/);

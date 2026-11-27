@@ -5,6 +5,7 @@ export interface ShopProduct {
   name: string;
   description: string;
   image: { src: string; alt: string; width: number; height: number } | null;
+  gallery?: readonly { color: string; image: NonNullable<ShopProduct['image']> }[];
   price: { amount: number; currency: string; maxAmount?: number } | null;
   priceVerified: boolean;
   status: 'coming_soon' | 'available' | 'sold-out';
@@ -21,6 +22,10 @@ export const shopProducts: readonly ShopProduct[] = [
     name: 'One Mile Bidwell Park Youth Tee',
     description: "Celebrate Chico's One Mile Recreation Area with this colorful youth tee featuring a Bike Bus ride through Bidwell Park.",
     image: { src: '/shop/one-mile-bidwell-park-tee-34402078.jpg', alt: 'White youth tee with the Bike Bus Chico rider crossing a Bidwell Park bridge design.', width: 2048, height: 2048 },
+    gallery: [
+      { color: 'White', image: { src: '/shop/one-mile-bidwell-park-tee-34402078.jpg', alt: 'White youth tee with the Bike Bus Chico rider crossing a Bidwell Park bridge design.', width: 2048, height: 2048 } },
+      { color: 'Royal', image: { src: '/shop/one-mile-bidwell-park-youth-tee-royal-34402078.jpg', alt: 'Royal blue youth tee with the Bike Bus Chico rider crossing a Bidwell Park bridge design.', width: 2048, height: 2048 } },
+    ],
     price: { amount: 9.99, currency: 'USD' },
     priceVerified: true,
     status: 'available',
@@ -49,6 +54,11 @@ export const shopProducts: readonly ShopProduct[] = [
     name: 'Bike Bus Crewneck Youth',
     description: 'A cozy layer for chilly school mornings, featuring our bicycle-inspired Bike Bus Chico wordmark. Available in Sport Grey, Royal and Navy.',
     image: { src: '/shop/bike-bus-crewneck-youth-sport-grey-34402616.jpg', alt: 'Sport Grey youth crewneck sweatshirt with the blue and orange bicycle-shaped Bike Bus Chico wordmark.', width: 2048, height: 2048 },
+    gallery: [
+      { color: 'Sport Grey', image: { src: '/shop/bike-bus-crewneck-youth-sport-grey-34402616.jpg', alt: 'Sport Grey youth crewneck sweatshirt with the blue and orange bicycle-shaped Bike Bus Chico wordmark.', width: 2048, height: 2048 } },
+      { color: 'Royal', image: { src: '/shop/bike-bus-crewneck-youth-royal-34402616.jpg', alt: 'Royal blue youth crewneck with a white bicycle-shaped Bike Bus Chico wordmark and orange saddle.', width: 2048, height: 2048 } },
+      { color: 'Navy', image: { src: '/shop/bike-bus-crewneck-youth-navy-34402616.jpg', alt: 'Navy youth crewneck with a white bicycle-shaped Bike Bus Chico wordmark and orange saddle.', width: 2048, height: 2048 } },
+    ],
     price: { amount: 21.99, currency: 'USD' },
     priceVerified: true,
     status: 'available',
@@ -63,6 +73,10 @@ export const shopProducts: readonly ShopProduct[] = [
     name: 'Bike Bus Chico Retro Ride Tee',
     description: 'Celebrate riding together with retro racing stripes and our signature cyclist graphic.',
     image: { src: '/shop/bike-bus-chico-retro-ride-tee-navy-34413817.jpg', alt: 'True Navy tee with blue and orange retro racing stripes, a cream cyclist and Bike Bus Chico lettering.', width: 2048, height: 2048 },
+    gallery: [
+      { color: 'True Navy', image: { src: '/shop/bike-bus-chico-retro-ride-tee-navy-34413817.jpg', alt: 'True Navy tee with blue and orange retro racing stripes, a cream cyclist and Bike Bus Chico lettering.', width: 2048, height: 2048 } },
+      { color: 'Ivory', image: { src: '/shop/bike-bus-chico-retro-ride-tee-ivory-34413817.jpg', alt: 'Ivory tee with blue and orange retro racing stripes, a navy cyclist and Bike Bus Chico lettering.', width: 2048, height: 2048 } },
+    ],
     price: { amount: 16.99, maxAmount: 19.99, currency: 'USD' },
     priceVerified: true,
     status: 'available',
@@ -167,6 +181,21 @@ export function validateShopProducts(products: readonly ShopProduct[]): void {
         }
       } else {
         httpsUrl(image.src, `${field}.image.src`);
+      }
+    }
+    if (product.gallery !== undefined) {
+      if (!Array.isArray(product.gallery) || product.gallery.length < 2 || !product.image
+          || product.gallery[0]?.image?.src !== product.image.src) {
+        throw new ShopConfigurationError(`${field}.gallery (requires featured image first and at least two colors)`);
+      }
+      const colors = new Set<string>();
+      const sources = new Set<string>();
+      for (const entry of product.gallery) {
+        if (!entry || !nonempty(entry.color) || colors.has(entry.color) || !entry.image
+            || sources.has(entry.image.src)) throw new ShopConfigurationError(`${field}.gallery (unique colors and images required)`);
+        colors.add(entry.color);
+        sources.add(entry.image.src);
+        validateShopProducts([{ ...product, gallery: undefined, image: entry.image }]);
       }
     }
     if (product.price !== null) {
