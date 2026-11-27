@@ -4,6 +4,7 @@ interface Props { product: ShopProduct }
 const { product } = Astro.props;
 const gallery = product.gallery!;
 const initial = gallery[0];
+const hintId = `gallery-hint-${product.id}`;
 ---
 <shop-gallery role="group" data-images={JSON.stringify(gallery)} aria-label={`${product.name} color previews`}>
   <a class="gallery-image" href={product.productUrl!} rel="external" aria-label={`View ${product.name} on Printify`}>
@@ -11,15 +12,10 @@ const initial = gallery[0];
   </a>
   <div class="gallery-controls" hidden>
     <p class="gallery-color">Color preview: <strong data-color>{initial.color}</strong></p>
-    <div class="gallery-actions">
-      <button type="button" data-previous aria-label={`Previous color for ${product.name}`}>Previous</button>
-      <button type="button" data-pause aria-label={`Pause color cycling for ${product.name}`}>Pause</button>
-      <button type="button" data-next aria-label={`Next color for ${product.name}`}>Next</button>
+    <div class="gallery-colors" role="group" aria-label={`Preview a color for ${product.name}`} aria-describedby={hintId}>
+      {gallery.map(({ color }, index) => <button type="button" data-index={index} aria-describedby={hintId} aria-pressed={index === 0 ? 'true' : 'false'}>{color}</button>)}
     </div>
-    <div class="gallery-colors" role="group" aria-label={`Preview a color for ${product.name}`}>
-      {gallery.map(({ color }, index) => <button type="button" data-index={index} aria-pressed={index === 0 ? 'true' : 'false'}>{color}</button>)}
-    </div>
-    <p class="gallery-hint">Preview only. Choose your color on Printify.</p>
+    <p class="gallery-hint" id={hintId}><span data-mode>Cycling colors.</span> Select to hold; reselect to cycle. Choose options on Printify.</p>
     <p class="gallery-error" role="status" hidden></p>
   </div>
 </shop-gallery>
@@ -36,9 +32,8 @@ const initial = gallery[0];
   .gallery-controls{padding:12px 24px 0}
   .gallery-controls[hidden]{display:none}
   .gallery-color{font-size:12px;margin:0 0 8px}
-  .gallery-actions,.gallery-colors{display:flex;flex-wrap:wrap;gap:6px}
-  .gallery-colors{margin-top:8px}
-  button{font:inherit;font-size:12px;color:var(--navy);background:var(--cream);border:1px solid var(--sidewalk);border-radius:6px;min-height:44px;padding:8px 10px;cursor:pointer}
+  .gallery-colors{display:flex;flex-wrap:wrap;gap:6px}
+  button{font:inherit;font-size:11px;color:var(--navy);background:var(--cream);border:1px solid var(--sidewalk);border-radius:6px;min-height:32px;min-width:32px;padding:4px 8px;cursor:pointer}
   button:hover,button[aria-pressed="true"]{background:var(--navy);color:white;border-color:var(--navy)}
   button:focus-visible,.gallery-image:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
   .gallery-hint,.gallery-error{font-size:11px;margin:8px 0 0}

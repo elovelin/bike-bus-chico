@@ -204,10 +204,10 @@ the selected Navy checkout item matched, not a previously reported USD 32.03.
 For each product, selecting options and adding one item reached Printify's own
 hosted checkout Contact Information form; item prices matched and checkout
 currency was USD. No customer details, order or payment were submitted.
-The Navy Hat's external checkout thumbnail still shows "No image"; the local
-approved hat mockup loads correctly. This external image-mapping issue does not
-prevent reaching checkout. Later customer, shipping and payment steps were not
-exercised.
+At that check the Navy Hat's external checkout thumbnail showed "No image".
+The November 27, 2026 recheck confirmed the corrected Navy thumbnail now loads,
+with distinct Navy/Navy / White public mockups and the same USD 24.99 price.
+Later customer, shipping and payment steps were not exercised.
 Each is now `available` with `productUrlVerified`, `purchaseVerified` and
 `priceVerified` explicitly `true`. Dashboard publication alone is never proof
 of purchasability. Keep products `coming_soon`/details-only when purchasing
@@ -239,15 +239,22 @@ Optional `gallery` entries in `src/data/shop.ts` contain unique verified color
 names and genuine image metadata. The first entry must match the existing featured
 image. Currently One Mile has White/Royal, the crewneck has Sport Grey/Royal/Navy,
 and Retro has True Navy/Ivory, retaining True Navy as its initial image.
-School tees remain single-image cards. The hat has Navy and Navy / White options,
-but Printify returns the identical primary uploaded photo for both selections;
-without distinct verified color-front mockups, it remains a static card.
+School tees remain single-image cards. The hat now has distinct verified Navy
+and Navy / White front mockups. Its existing featured photo is confirmed to be
+Navy / White and remains first; the genuine Navy original is stored unchanged
+as `bike-bus-chico-trucker-hat-navy-34402305.png` (2000x2000).
+Both one-size variants were verified at USD 24.99 on November 27, 2026.
+Navy reached hosted checkout with the correct price and a working thumbnail,
+without entering customer details, payment or placing an order.
 
 The small shop-only gallery script cycles every 6.5 seconds while its image is
-onscreen. Pause/Resume, Previous/Next and named color buttons are image previews
-only; the buyer still chooses actual options on Printify. Hover, keyboard focus
+onscreen. Compact named color chips are the only buttons: selecting a color holds
+it persistently; selecting that displayed color again explicitly resumes cycling.
+The short interaction hint identifies whether colors are cycling or held.
+These are image previews only; the buyer still chooses actual options on Printify. Hover, keyboard focus
 within the card, offscreen images and background tabs suspend cycling. Manual
-selection pauses until explicitly resumed. Reduced-motion starts paused.
+selection holds the color until explicitly resumed. Reduced-motion starts held,
+with manual selection and explicit cycling opt-in available through the same chips.
 Automatic changes have no live announcements or visual animations.
 Alternate originals load only when needed, decode before replacing the current
 image and retain a reserved frame. Load failures keep the previous image and

@@ -75,13 +75,13 @@ def run(url, artifacts, production=False):
                     expect(image).to_have_js_property("naturalWidth", dimension)
                     expect(image).to_have_js_property("naturalHeight", dimension)
                 links = page.locator(".shop-card a")
-                expect(links).to_have_count(12)
+                expect(links).to_have_count(14)
                 for card, product_id in zip(page.locator(".shop-card").all(), ["34402078", "34402305", "34402616", "34413817", "34621182", "34621292"]):
                     for link in card.locator("a").all():
                         expect(link).to_have_attribute("href", f"https://bike-bus-chico.printify.me/product/{product_id}")
                         assert link.get_attribute("target") is None
                         expect(link.locator("a, button, input, select, [tabindex]")).to_have_count(0)
-                expect(page.locator("shop-gallery")).to_have_count(3)
+                expect(page.locator("shop-gallery")).to_have_count(4)
                 for control in page.locator(".gallery-controls").all():
                     if javascript:
                         expect(control).to_be_visible()

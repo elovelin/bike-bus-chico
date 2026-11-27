@@ -6,7 +6,7 @@ export class ShopGallery extends HTMLElement {
     const image = this.querySelector('img')!;
     const controls = this.querySelector<HTMLElement>('.gallery-controls')!;
     const color = this.querySelector<HTMLElement>('[data-color]')!;
-    const pause = this.querySelector<HTMLButtonElement>('[data-pause]')!;
+    const mode = this.querySelector<HTMLElement>('[data-mode]')!;
     const error = this.querySelector<HTMLElement>('.gallery-error')!;
     const card = this.closest('article')!;
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -24,10 +24,7 @@ export class ShopGallery extends HTMLElement {
       clearTimeout(timer);
       if (canCycle()) timer = setTimeout(() => void show((index + 1) % entries.length, true), 6500);
     };
-    const updatePause = () => {
-      pause.textContent = paused ? 'Resume' : 'Pause';
-      pause.setAttribute('aria-label', `${paused ? 'Resume' : 'Pause'} color cycling for ${card.querySelector('h3')!.textContent}`);
-    };
+    const updateMode = () => { mode.textContent = paused ? 'Color held.' : 'Cycling colors.'; };
     const show = async (next: number, automatic = false) => {
       clearTimeout(timer);
       const ticket = ++request;
@@ -53,7 +50,7 @@ export class ShopGallery extends HTMLElement {
         loaded.delete(entry.image.src);
         if (ticket !== request || !this.isConnected) return;
         paused = true;
-        updatePause();
+        updateMode();
         error.textContent = `Could not load the ${entry.color} preview. The previous image is still shown. Try selecting the color again.`;
         error.hidden = false;
         console.error('Shop color preview failed to load', entry.image.src, cause);
@@ -62,14 +59,18 @@ export class ShopGallery extends HTMLElement {
       }
     };
     const manual = (next: number) => {
+      if (paused && next === index) {
+        ++request;
+        paused = false;
+        updateMode();
+        schedule();
+        return;
+      }
       paused = true;
-      updatePause();
+      updateMode();
       void show(next);
     };
     const options = { signal: events.signal };
-    pause.addEventListener('click', () => { paused = !paused; updatePause(); schedule(); }, options);
-    this.querySelector('[data-previous]')!.addEventListener('click', () => manual((index + entries.length - 1) % entries.length), options);
-    this.querySelector('[data-next]')!.addEventListener('click', () => manual((index + 1) % entries.length), options);
     for (const button of this.querySelectorAll<HTMLButtonElement>('[data-index]')) {
       button.addEventListener('click', () => manual(Number(button.dataset.index)), options);
     }
@@ -80,10 +81,10 @@ export class ShopGallery extends HTMLElement {
       queueMicrotask(() => { focused = card.contains(document.activeElement); schedule(); });
     }, options);
     document.addEventListener('visibilitychange', schedule, options);
-    motion.addEventListener('change', () => { if (motion.matches) paused = true; updatePause(); schedule(); }, options);
+    motion.addEventListener('change', () => { if (motion.matches) paused = true; updateMode(); schedule(); }, options);
     const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting && entry.intersectionRatio >= .25; schedule(); }, { threshold: [.25] });
     observer.observe(image);
-    updatePause();
+    updateMode();
     controls.hidden = false;
     this.cleanup = () => { ++request; clearTimeout(timer); events.abort(); observer.disconnect(); };
   }

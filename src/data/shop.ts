@@ -39,7 +39,11 @@ export const shopProducts: readonly ShopProduct[] = [
     id: '34402305',
     name: 'Bike Bus Chico Trucker Hat',
     description: 'Show your Bike Bus Chico pride on the school ride and beyond with our classic trucker hat.',
-    image: { src: '/shop/bike-bus-chico-trucker-hat-34402305.png', alt: 'Navy trucker hat with a white and orange Bike Bus Chico rider and wordmark.', width: 2000, height: 2000 },
+    image: { src: '/shop/bike-bus-chico-trucker-hat-34402305.png', alt: 'Navy and white mesh trucker hat with a white and orange Bike Bus Chico rider and wordmark.', width: 2000, height: 2000 },
+    gallery: [
+      { color: 'Navy / White', image: { src: '/shop/bike-bus-chico-trucker-hat-34402305.png', alt: 'Navy and white mesh trucker hat with a white and orange Bike Bus Chico rider and wordmark.', width: 2000, height: 2000 } },
+      { color: 'Navy', image: { src: '/shop/bike-bus-chico-trucker-hat-navy-34402305.png', alt: 'Navy trucker hat with navy mesh and a white and orange Bike Bus Chico rider and wordmark.', width: 2000, height: 2000 } },
+    ],
     price: { amount: 24.99, currency: 'USD' },
     priceVerified: true,
     status: 'available',

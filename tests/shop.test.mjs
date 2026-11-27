@@ -62,7 +62,7 @@ test('catalog matches the six products, current verified prices and independentl
   assert.equal(shopProducts[2].image.src, '/shop/bike-bus-crewneck-youth-sport-grey-34402616.jpg');
   assert.match(shopProducts[2].image.alt, /^Sport Grey youth crewneck/);
   assert.deepEqual(shopProducts.filter((product) => product.gallery).map((product) => product.gallery.map(({ color }) => color)), [
-    ['White', 'Royal'], ['Sport Grey', 'Royal', 'Navy'], ['True Navy', 'Ivory'],
+    ['White', 'Royal'], ['Navy / White', 'Navy'], ['Sport Grey', 'Royal', 'Navy'], ['True Navy', 'Ivory'],
   ]);
   for (const product of shopProducts) {
     assert.equal(product.status, 'available');
