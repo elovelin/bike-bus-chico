@@ -80,7 +80,7 @@ def run(url):
         page.goto(url + "/shop/")
         expected_colors = [
             ["White", "Royal"], ["Navy / White", "Navy"],
-            ["Sport Grey", "Royal", "Navy"], ["True Navy", "Ivory"], ["Ivory", "Blue Spruce"],
+            ["Sport Grey", "Royal", "Navy"], ["True Navy", "Ivory"], ["Blue Spruce", "Ivory"],
         ]
         for gallery, colors in zip(page.locator("shop-gallery").all(), expected_colors):
             gallery.scroll_into_view_if_needed()

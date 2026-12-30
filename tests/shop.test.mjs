@@ -72,8 +72,10 @@ test('catalog matches the nine products, current verified prices and independent
   assert.equal(shopProducts[2].image.src, '/shop/bike-bus-crewneck-youth-sport-grey-34402616.jpg');
   assert.match(shopProducts[2].image.alt, /^Sport Grey youth crewneck/);
   assert.deepEqual(shopProducts.filter((product) => product.gallery).map((product) => product.gallery.map(({ color }) => color)), [
-    ['White', 'Royal'], ['Navy / White', 'Navy'], ['Sport Grey', 'Royal', 'Navy'], ['True Navy', 'Ivory'], ['Ivory', 'Blue Spruce'],
+    ['White', 'Royal'], ['Navy / White', 'Navy'], ['Sport Grey', 'Royal', 'Navy'], ['True Navy', 'Ivory'], ['Blue Spruce', 'Ivory'],
   ]);
+  assert.equal(shopProducts[8].image.src, '/shop/under-the-sycamores-blue-spruce-37178384.jpg');
+  assert.match(shopProducts[8].image.alt, /^Blue Spruce adult tee/);
   for (const product of shopProducts) {
     assert.equal(product.status, 'available');
     assert.ok(product.image);

@@ -67,6 +67,8 @@ def run(url, artifacts, production=False):
                 expect(page.locator(".shop-price")).to_have_text(["$9.99", "$24.99", "$21.99", "From $16.99", "$9.99", "$9.99", "$9.99", "From $29.99", "From $16.99"])
                 expect(page.locator(".shop-card img").nth(2)).to_have_attribute("src", "/shop/bike-bus-crewneck-youth-sport-grey-34402616.jpg")
                 expect(page.locator(".shop-card img").nth(2)).to_have_attribute("alt", re.compile("^Sport Grey youth crewneck"))
+                expect(page.locator(".shop-card img").nth(8)).to_have_attribute("src", "/shop/under-the-sycamores-blue-spruce-37178384.jpg")
+                expect(page.locator(".shop-card img").nth(8)).to_have_attribute("alt", re.compile("^Blue Spruce adult tee"))
                 expect(page.locator(".shop-shipping")).to_have_text(["Shipping calculated at checkout"] * 9)
                 expect(page.locator(".shop-action")).to_have_text(["Choose options & buy ↗"] * 9)
                 expect(page.locator(".shop-card img")).to_have_count(9)
