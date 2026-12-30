@@ -155,7 +155,7 @@ production. Setting `site.shopPublished` to `false` omits the shop from normal
 builds and navigation, while the staging flag still permits local previews.
 Staging is not access control: anyone with a deployed preview URL could visit it.
 
-From an isolated worktree, preview the eight products with:
+From an isolated worktree, preview the nine products with:
 
 ```powershell
 $env:SHOP_STAGED='1'; npm run build
@@ -176,8 +176,11 @@ product order and independently verified current public retail prices:
 | 6 | Chico Rides Youth Tee - Parkview | 34621292 | Youth T-shirt | USD 9.99 | https://bike-bus-chico.printify.me/product/34621292 |
 | 7 | The School Run Kids T-Shirt | 37174309 | Youth T-shirt | USD 9.99 | https://bike-bus-chico.printify.me/product/37174309 |
 | 8 | Bike Bus Varsity Crewneck Sweatshirt | 37142202 | Sweatshirt | From USD 29.99 | https://bike-bus-chico.printify.me/product/37142202 |
+| 9 | Under the Sycamores Adult T-Shirt | 37178384 | T-shirt | From USD 16.99 | https://bike-bus-chico.printify.me/product/37178384 |
 
 **Catalog refresh, 2026-12-30 (Pacific):** Printify's public All Products page listed eight products. All eight details pages loaded with enabled Add to cart; the two newly added products use unchanged supplier mockups copied from their public product pages. The School Run tee is Light Blue, XS–XL at USD 9.99. The Varsity crewneck is Ash, S–XL USD 29.99, 2XL USD 31.99, 3XL USD 40.68, 4XL USD 43.46, and 5XL USD 46.24. Both new products are single-color and therefore use the existing photo-only card layout. Existing order is preserved, with new products appended; two titles are aligned with their current Printify listings. The 14 Retro Ride size/color prices were also rechecked. No cart, checkout, order or payment was submitted during this refresh. Catalog refresh is staged in source and has not been published.
+
+**Later on 2026-12-30:** the public Printify store listed nine products, including Under the Sycamores Adult T-Shirt in Ivory and Blue Spruce. All fourteen size/color combinations had enabled Add to cart and matching prices: S–2XL USD 16.99, 3XL USD 20.04, 4XL USD 22.93. Both original 2048x2048 front mockups are included with the existing color preview controls. No checkout or payment was submitted.
 
 
 The two school tees were checked in hydrated public browsers on **2026-11-17

@@ -15,7 +15,7 @@ def run(url):
         gallery = page.locator("shop-gallery").first
         expect(page.locator("[data-previous], [data-pause], [data-next]")).to_have_count(0)
         expect(page.get_by_role("button", name="Pause", exact=True)).to_have_count(0)
-        expect(page.locator("shop-gallery")).to_have_count(4)
+        expect(page.locator("shop-gallery")).to_have_count(5)
         expect(gallery.locator(".gallery-controls")).to_be_visible()
         expect(gallery.locator('[id^="gallery-hint-"]')).to_have_class("sr-only")
         assert gallery.locator('[id^="gallery-hint-"]').bounding_box()["width"] == 1
@@ -80,7 +80,7 @@ def run(url):
         page.goto(url + "/shop/")
         expected_colors = [
             ["White", "Royal"], ["Navy / White", "Navy"],
-            ["Sport Grey", "Royal", "Navy"], ["True Navy", "Ivory"],
+            ["Sport Grey", "Royal", "Navy"], ["True Navy", "Ivory"], ["Ivory", "Blue Spruce"],
         ]
         for gallery, colors in zip(page.locator("shop-gallery").all(), expected_colors):
             gallery.scroll_into_view_if_needed()
@@ -108,7 +108,7 @@ def run(url):
             page.clock.run_for(6700)
             expect(gallery.locator("[data-color]")).to_have_text(colors[0])
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-        for index in [4, 5]:
+        for index in [4, 5, 6, 7]:
             expect(page.locator(".shop-card").nth(index).locator("shop-gallery, button")).to_have_count(0)
         context.close()
 
@@ -126,7 +126,7 @@ def run(url):
         expect(gallery.locator("[data-mode]")).to_have_text("Color held.")
         context.close()
         browser.close()
-    print("PASS: compact color-only controls, all four galleries including hat, lazy decoded loading, autoplay, hover/focus/background/offscreen suspension, persistent color hold/reselect resume, reduced-motion, no navigation, no image shifts and explicit load errors.")
+    print("PASS: compact color-only controls, all five galleries including hat, lazy decoded loading, autoplay, hover/focus/background/offscreen suspension, persistent color hold/reselect resume, reduced-motion, no navigation, no image shifts and explicit load errors.")
 
 
 if __name__ == "__main__":

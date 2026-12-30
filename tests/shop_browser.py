@@ -39,12 +39,13 @@ def run(url, artifacts, production=False):
                     expect(page.locator('meta[name="robots"]')).to_have_attribute("content", "noindex, nofollow")
                 expect(page.locator(".site-header")).to_have_count(1)
                 expect(page.locator(".site-footer")).to_have_count(1)
-                expect(page.locator(".shop-card")).to_have_count(8)
+                expect(page.locator(".shop-card")).to_have_count(9)
                 expect(page.locator(".shop-card h3")).to_have_text([
                     "One Mile Bidwell Park Tee", "Bike Bus Chico Trucker Hat", "Bike Bus Chico Bicycle Kid's Crewneck Sweatshirt",
                     "Bike Bus Chico Retro Ride Tee",
                     "Chico Rides Youth Tee - CCDS", "Chico Rides Youth Tee - Parkview",
                     "The School Run Kids T-Shirt", "Bike Bus Varsity Crewneck Sweatshirt",
+                    "Under the Sycamores Adult T-Shirt",
                 ])
                 expect(page.locator(".shop-category")).to_have_count(0)
                 expect(page.locator(".shop-description")).to_have_text([
@@ -56,19 +57,20 @@ def run(url, artifacts, production=False):
                     "Celebrate Parkview Elementary with school-inspired lettering, a colorful bicycle wheel and the Bike Bus Chico logo.",
                     "Helmets on, backpacks packed! This light blue youth tee features a vintage-inspired cycling illustration in orange and navy, part of our Spring 2027 collection.",
                     "A cozy unisex crewneck in Ash with embroidered varsity-inspired Bike Bus Chico lettering, made for crisp school rides and everyday adventures.",
+                    "Inspired by downtown Chico’s tree-lined streets, this heavyweight garment-dyed tee features a vintage-style illustration of Bike Bus riders beneath the sycamores.",
                 ])
                 expect(page.locator(".shop-planned-colors")).to_have_count(0)
                 expect(page.locator(".shop-placeholder")).to_have_count(0)
-                expect(page.locator(".shop-card .status")).to_have_text(["Available"] * 8)
+                expect(page.locator(".shop-card .status")).to_have_text(["Available"] * 9)
                 expect(page.locator(".shop-card form, .shop-card select")).to_have_count(0)
-                expect(page.locator(".shop-buy")).to_have_count(8)
-                expect(page.locator(".shop-price")).to_have_text(["$9.99", "$24.99", "$21.99", "From $16.99", "$9.99", "$9.99", "$9.99", "From $29.99"])
+                expect(page.locator(".shop-buy")).to_have_count(9)
+                expect(page.locator(".shop-price")).to_have_text(["$9.99", "$24.99", "$21.99", "From $16.99", "$9.99", "$9.99", "$9.99", "From $29.99", "From $16.99"])
                 expect(page.locator(".shop-card img").nth(2)).to_have_attribute("src", "/shop/bike-bus-crewneck-youth-sport-grey-34402616.jpg")
                 expect(page.locator(".shop-card img").nth(2)).to_have_attribute("alt", re.compile("^Sport Grey youth crewneck"))
-                expect(page.locator(".shop-shipping")).to_have_text(["Shipping calculated at checkout"] * 8)
-                expect(page.locator(".shop-action")).to_have_text(["Choose options & buy ↗"] * 8)
-                expect(page.locator(".shop-card img")).to_have_count(8)
-                for image, dimension in zip(page.locator(".shop-card img").all(), [2048, 2000, 2048, 2048, 2048, 2048, 2048, 2000]):
+                expect(page.locator(".shop-shipping")).to_have_text(["Shipping calculated at checkout"] * 9)
+                expect(page.locator(".shop-action")).to_have_text(["Choose options & buy ↗"] * 9)
+                expect(page.locator(".shop-card img")).to_have_count(9)
+                for image, dimension in zip(page.locator(".shop-card img").all(), [2048, 2000, 2048, 2048, 2048, 2048, 2048, 2000, 2048]):
                     expect(image).to_have_attribute("loading", "lazy")
                     expect(image).to_have_attribute("width", str(dimension))
                     expect(image).to_have_attribute("height", str(dimension))
@@ -78,13 +80,13 @@ def run(url, artifacts, production=False):
                     expect(image).to_have_js_property("naturalWidth", dimension)
                     expect(image).to_have_js_property("naturalHeight", dimension)
                 links = page.locator(".shop-card a")
-                expect(links).to_have_count(16)
-                for card, product_id in zip(page.locator(".shop-card").all(), ["34402078", "34402305", "34402616", "34413817", "34621182", "34621292", "37174309", "37142202"]):
+                expect(links).to_have_count(19)
+                for card, product_id in zip(page.locator(".shop-card").all(), ["34402078", "34402305", "34402616", "34413817", "34621182", "34621292", "37174309", "37142202", "37178384"]):
                     for link in card.locator("a").all():
                         expect(link).to_have_attribute("href", f"https://bike-bus-chico.printify.me/product/{product_id}")
                         assert link.get_attribute("target") is None
                         expect(link.locator("a, button, input, select, [tabindex]")).to_have_count(0)
-                expect(page.locator("shop-gallery")).to_have_count(4)
+                expect(page.locator("shop-gallery")).to_have_count(5)
                 for control in page.locator(".gallery-controls").all():
                     if javascript:
                         expect(control).to_be_visible()

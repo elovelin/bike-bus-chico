@@ -146,6 +146,24 @@ export const shopProducts: readonly ShopProduct[] = [
     productUrlVerified: true,
     purchaseVerified: true,
   },
+  {
+    id: '37178384',
+    name: 'Under the Sycamores Adult T-Shirt',
+    description: 'Inspired by downtown Chico’s tree-lined streets, this heavyweight garment-dyed tee features a vintage-style illustration of Bike Bus riders beneath the sycamores.',
+    image: { src: '/shop/under-the-sycamores-ivory-37178384.jpg', alt: 'Ivory adult tee with a vintage-inspired illustration of Bike Bus riders on a tree-lined Chico street.', width: 2048, height: 2048 },
+    gallery: [
+      { color: 'Ivory', image: { src: '/shop/under-the-sycamores-ivory-37178384.jpg', alt: 'Ivory adult tee with a vintage-inspired illustration of Bike Bus riders on a tree-lined Chico street.', width: 2048, height: 2048 } },
+      { color: 'Blue Spruce', image: { src: '/shop/under-the-sycamores-blue-spruce-37178384.jpg', alt: 'Blue Spruce adult tee with a vintage-inspired illustration of Bike Bus riders on a tree-lined Chico street.', width: 2048, height: 2048 } },
+    ],
+    price: { amount: 16.99, maxAmount: 22.93, currency: 'USD' },
+    priceVerified: true,
+    status: 'available',
+    category: 'T-shirt',
+    displayOrder: 9,
+    productUrl: 'https://bike-bus-chico.printify.me/product/37178384',
+    productUrlVerified: true,
+    purchaseVerified: true,
+  },
 ];
 
 export class ShopConfigurationError extends Error {

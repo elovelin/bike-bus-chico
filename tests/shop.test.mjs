@@ -21,7 +21,7 @@ const unavailable = {
   ...available, id: 'synthetic-unavailable', name: 'Synthetic unavailable product', status: 'sold-out', displayOrder: 2,
 };
 
-test('catalog matches the eight products, current verified prices and independently verified purchase paths', () => {
+test('catalog matches the nine products, current verified prices and independently verified purchase paths', () => {
   assert.equal(site.shopPublished, true);
   assert.deepEqual(nav.map(({ label, href }) => [label, href]), [
     ['Find a Bike Bus', '/routes/'], ['Ride With Us', '/ride/'],
@@ -34,6 +34,7 @@ test('catalog matches the eight products, current verified prices and independen
     'Bike Bus Chico Retro Ride Tee',
     'Chico Rides Youth Tee - CCDS', 'Chico Rides Youth Tee - Parkview',
     'The School Run Kids T-Shirt', 'Bike Bus Varsity Crewneck Sweatshirt',
+    'Under the Sycamores Adult T-Shirt',
   ]);
   assert.deepEqual(shopProducts.map((product) => product.description), [
     "Celebrate Chico's One Mile Recreation Area with this colorful youth tee featuring a Bike Bus ride through Bidwell Park.",
@@ -44,15 +45,17 @@ test('catalog matches the eight products, current verified prices and independen
     'Celebrate Parkview Elementary with school-inspired lettering, a colorful bicycle wheel and the Bike Bus Chico logo.',
     'Helmets on, backpacks packed! This light blue youth tee features a vintage-inspired cycling illustration in orange and navy, part of our Spring 2027 collection.',
     'A cozy unisex crewneck in Ash with embroidered varsity-inspired Bike Bus Chico lettering, made for crisp school rides and everyday adventures.',
+    'Inspired by downtown Chico’s tree-lined streets, this heavyweight garment-dyed tee features a vintage-style illustration of Bike Bus riders beneath the sycamores.',
   ]);
-  assert.deepEqual(shopProducts.map((product) => product.id), ['34402078', '34402305', '34402616', '34413817', '34621182', '34621292', '37174309', '37142202']);
-  assert.deepEqual(shopProducts.map((product) => product.category), ['Youth T-shirt', 'Hat', 'Youth sweatshirt', 'T-shirt', 'Youth T-shirt', 'Youth T-shirt', 'Youth T-shirt', 'Sweatshirt']);
-  assert.deepEqual(shopProducts.map((product) => product.displayOrder), [1, 2, 3, 4, 5, 6, 7, 8]);
+  assert.deepEqual(shopProducts.map((product) => product.id), ['34402078', '34402305', '34402616', '34413817', '34621182', '34621292', '37174309', '37142202', '37178384']);
+  assert.deepEqual(shopProducts.map((product) => product.category), ['Youth T-shirt', 'Hat', 'Youth sweatshirt', 'T-shirt', 'Youth T-shirt', 'Youth T-shirt', 'Youth T-shirt', 'Sweatshirt', 'T-shirt']);
+  assert.deepEqual(shopProducts.map((product) => product.displayOrder), [1, 2, 3, 4, 5, 6, 7, 8, 9]);
   assert.deepEqual(shopProducts.map((product) => product.price), [
     { amount: 9.99, currency: 'USD' }, { amount: 24.99, currency: 'USD' }, { amount: 21.99, currency: 'USD' },
     { amount: 16.99, maxAmount: 19.99, currency: 'USD' },
     { amount: 9.99, currency: 'USD' }, { amount: 9.99, currency: 'USD' },
     { amount: 9.99, currency: 'USD' }, { amount: 29.99, maxAmount: 46.24, currency: 'USD' },
+    { amount: 16.99, maxAmount: 22.93, currency: 'USD' },
   ]);
   assert.deepEqual(shopProducts.map((product) => product.productUrl), [
     'https://bike-bus-chico.printify.me/product/34402078',
@@ -63,12 +66,13 @@ test('catalog matches the eight products, current verified prices and independen
     'https://bike-bus-chico.printify.me/product/34621292',
     'https://bike-bus-chico.printify.me/product/37174309',
     'https://bike-bus-chico.printify.me/product/37142202',
+    'https://bike-bus-chico.printify.me/product/37178384',
   ]);
   assert.deepEqual(orderShopProducts([...shopProducts].reverse()), shopProducts);
   assert.equal(shopProducts[2].image.src, '/shop/bike-bus-crewneck-youth-sport-grey-34402616.jpg');
   assert.match(shopProducts[2].image.alt, /^Sport Grey youth crewneck/);
   assert.deepEqual(shopProducts.filter((product) => product.gallery).map((product) => product.gallery.map(({ color }) => color)), [
-    ['White', 'Royal'], ['Navy / White', 'Navy'], ['Sport Grey', 'Royal', 'Navy'], ['True Navy', 'Ivory'],
+    ['White', 'Royal'], ['Navy / White', 'Navy'], ['Sport Grey', 'Royal', 'Navy'], ['True Navy', 'Ivory'], ['Ivory', 'Blue Spruce'],
   ]);
   for (const product of shopProducts) {
     assert.equal(product.status, 'available');
@@ -236,10 +240,10 @@ test('real Astro builds enforce staging and explicit launch boundaries, render s
     assert.ok(!initialHtml.includes('For the ride.'));
     assert.ok(!initialHtml.includes('And the everyday.'));
     assert.ok(!initialHtml.includes('<form'));
-    assert.equal((initialHtml.match(/class="button shop-action shop-buy"/g) ?? []).length, 8);
-    assert.equal((initialHtml.match(/>Choose options &amp; buy /g) ?? []).length, 8);
-    assert.equal((initialHtml.match(/Shipping calculated at checkout/g) ?? []).length, 8);
-    assert.equal((initialHtml.match(/>Available<\/span>/g) ?? []).length, 8);
+    assert.equal((initialHtml.match(/class="button shop-action shop-buy"/g) ?? []).length, 9);
+    assert.equal((initialHtml.match(/>Choose options &amp; buy /g) ?? []).length, 9);
+    assert.equal((initialHtml.match(/Shipping calculated at checkout/g) ?? []).length, 9);
+    assert.equal((initialHtml.match(/>Available<\/span>/g) ?? []).length, 9);
     assert.match(initialHtml, />From \$16\.99<\/p>/);
     assert.match(initialHtml, />From \$29\.99<\/p>/);
     assert.ok(!initialHtml.includes('>View details '));
@@ -249,7 +253,7 @@ test('real Astro builds enforce staging and explicit launch boundaries, render s
     assert.match(initialHtml, /Made for the school ride and wherever the road takes you\./);
     assert.match(initialHtml, /Our gear helps celebrate the families, friendships, and community that make Bike Bus Chico possible\./);
     assert.match(initialHtml, />\$9\.99<\/p>/);
-    assert.equal((productionHtml.match(/class="button shop-action shop-buy"/g) ?? []).length, 8);
+    assert.equal((productionHtml.match(/class="button shop-action shop-buy"/g) ?? []).length, 9);
     for (const product of shopProducts) {
       assert.ok(initialHtml.includes(product.productUrl));
       assert.deepEqual(readFileSync(join(staged.directory, product.image.src.slice(1))), readFileSync(join('public', product.image.src.slice(1))), 'Mockups must remain unchanged in staged output');
