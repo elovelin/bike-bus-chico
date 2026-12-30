@@ -19,7 +19,7 @@ export interface ShopProduct {
 export const shopProducts: readonly ShopProduct[] = [
   {
     id: '34402078',
-    name: 'One Mile Bidwell Park Youth Tee',
+    name: 'One Mile Bidwell Park Tee',
     description: "Celebrate Chico's One Mile Recreation Area with this colorful youth tee featuring a Bike Bus ride through Bidwell Park.",
     image: { src: '/shop/one-mile-bidwell-park-tee-34402078.jpg', alt: 'White youth tee with the Bike Bus Chico rider crossing a Bidwell Park bridge design.', width: 2048, height: 2048 },
     gallery: [
@@ -55,7 +55,7 @@ export const shopProducts: readonly ShopProduct[] = [
   },
   {
     id: '34402616',
-    name: 'Bike Bus Crewneck Youth',
+    name: "Bike Bus Chico Bicycle Kid's Crewneck Sweatshirt",
     description: 'A cozy layer for chilly school mornings, featuring our bicycle-inspired Bike Bus Chico wordmark. Available in Sport Grey, Royal and Navy.',
     image: { src: '/shop/bike-bus-crewneck-youth-sport-grey-34402616.jpg', alt: 'Sport Grey youth crewneck sweatshirt with the blue and orange bicycle-shaped Bike Bus Chico wordmark.', width: 2048, height: 2048 },
     gallery: [
@@ -115,6 +115,34 @@ export const shopProducts: readonly ShopProduct[] = [
     category: 'Youth T-shirt',
     displayOrder: 6,
     productUrl: 'https://bike-bus-chico.printify.me/product/34621292',
+    productUrlVerified: true,
+    purchaseVerified: true,
+  },
+  {
+    id: '37174309',
+    name: 'The School Run Kids T-Shirt',
+    description: 'Helmets on, backpacks packed! This light blue youth tee features a vintage-inspired cycling illustration in orange and navy, part of our Spring 2027 collection.',
+    image: { src: '/shop/the-school-run-kids-tee-light-blue-37174309.jpg', alt: 'Light blue youth tee with an orange and navy vintage-inspired illustration of kids cycling to school.', width: 2048, height: 2048 },
+    price: { amount: 9.99, currency: 'USD' },
+    priceVerified: true,
+    status: 'available',
+    category: 'Youth T-shirt',
+    displayOrder: 7,
+    productUrl: 'https://bike-bus-chico.printify.me/product/37174309',
+    productUrlVerified: true,
+    purchaseVerified: true,
+  },
+  {
+    id: '37142202',
+    name: 'Bike Bus Varsity Crewneck Sweatshirt',
+    description: 'A cozy unisex crewneck in Ash with embroidered varsity-inspired Bike Bus Chico lettering, made for crisp school rides and everyday adventures.',
+    image: { src: '/shop/bike-bus-varsity-crewneck-ash-37142202.jpg', alt: 'Ash crewneck sweatshirt with embroidered varsity-inspired Bike Bus Chico lettering.', width: 2000, height: 2000 },
+    price: { amount: 29.99, maxAmount: 46.24, currency: 'USD' },
+    priceVerified: true,
+    status: 'available',
+    category: 'Sweatshirt',
+    displayOrder: 8,
+    productUrl: 'https://bike-bus-chico.printify.me/product/37142202',
     productUrlVerified: true,
     purchaseVerified: true,
   },
